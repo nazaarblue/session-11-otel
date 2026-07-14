@@ -1,0 +1,14 @@
+services:
+  lgtm:
+    image: grafana/otel-lgtm:latest   # OTel Collector + Grafana + Tempo + Prometheus + Loki
+    container_name: lgtm
+    ports:
+      - "3000:3000"   # Grafana UI
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP  (this demo uses HTTP)
+    # Ephemeral by default (everything resets when the container is removed).
+    # Uncomment to persist dashboards/data across restarts:
+    # volumes:
+    #   - ./.lgtm/grafana:/data/grafana
+    #   - ./.lgtm/prometheus:/data/prometheus
+    #   - ./.lgtm/loki:/loki

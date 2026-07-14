@@ -1,0 +1,17 @@
+# --- app ---
+fastapi
+uvicorn[standard]
+httpx
+scikit-learn
+numpy
+joblib
+
+# --- OpenTelemetry: STABLE track (must match the installed SDK line, 1.39.x) ---
+opentelemetry-api==1.39.1
+opentelemetry-sdk==1.39.1
+opentelemetry-exporter-otlp-proto-http==1.39.1
+
+# --- OpenTelemetry: instrumentation track (0.60b1 == the 1.39 line) ---
+opentelemetry-instrumentation-fastapi==0.60b1
+opentelemetry-instrumentation-httpx==0.60b1
+# NOTE: do NOT install opentelemetry-exporter-otlp (meta) or the gRPC exporter — HTTP only.
